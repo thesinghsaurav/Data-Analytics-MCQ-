@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis Types | Real-Life Scenarios Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100">
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="bg-white rounded-2xl shadow-xl p-8 max-w-2xl w-full text-center fade-in">
+        <div class="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 text-indigo-600">
+            <i class="fas fa-chart-line text-2xl"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">Data Analysis Scenarios</h1>
+        <p class="text-gray-600 mb-8 text-lg">Test your ability to distinguish between Descriptive, Diagnostic, Predictive, and Prescriptive analysis in real-world situations.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 text-left">
+            <div class="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                <h3 class="font-semibold text-blue-800">Descriptive</h3>
+                <p class="text-sm text-blue-600">What happened?</p>
+            </div>
+            <div class="p-4 bg-purple-50 rounded-lg border border-purple-100">
+                <h3 class="font-semibold text-purple-800">Diagnostic</h3>
+                <p class="text-sm text-purple-600">Why did it happen?</p>
+            </div>
+            <div class="p-4 bg-orange-50 rounded-lg border border-orange-100">
+                <h3 class="font-semibold text-orange-800">Predictive</h3>
+                <p class="text-sm text-orange-600">What will happen?</p>
+            </div>
+            <div class="p-4 bg-green-50 rounded-lg border border-green-100">
+                <h3 class="font-semibold text-green-800">Prescriptive</h3>
+                <p class="text-sm text-green-600">What should we do?</p>
+            </div>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full md:w-auto px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md transition-colors text-lg">
+            Start Challenge
+        </button>
+    </div>
+
+    <!-- Quiz Container -->
+    <div id="quiz-container" class="bg-white rounded-2xl shadow-xl w-full max-w-3xl hidden flex-col overflow-hidden">
+        
+        <!-- Header / Progress -->
+        <div class="bg-indigo-600 p-6 text-white">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-medium opacity-90">Question <span id="current-q-num">1</span>/<span id="total-q-num">20</span></h2>
+                <div class="text-sm font-medium bg-indigo-500 px-3 py-1 rounded-full">Score: <span id="score-display">0</span></div>
+            </div>
+            <div class="w-full bg-indigo-800 rounded-full h-2">
+                <div id="progress-bar" class="bg-white h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Question Area -->
+        <div class="p-6 md:p-8">
+            <div id="question-text" class="text-xl font-semibold text-gray-800 mb-6 leading-relaxed">
+                <!-- Question goes here -->
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-3">
+                <!-- Options injected by JS -->
+            </div>
+
+            <!-- Feedback Section -->
+            <div id="feedback-section" class="hidden mt-6 p-4 rounded-xl border fade-in">
+                <div class="flex items-start gap-3">
+                    <div id="feedback-icon" class="mt-1"></div>
+                    <div>
+                        <h4 id="feedback-title" class="font-bold text-lg"></h4>
+                        <p id="feedback-explanation" class="text-gray-700 mt-1"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-50 p-4 border-t border-gray-100 flex justify-end">
+            <button id="next-btn" onclick="nextQuestion()" class="hidden px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors">
+                Next Question <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="bg-white rounded-2xl shadow-xl p-8 max-w-xl w-full text-center hidden fade-in">
+        <div class="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-full bg-indigo-100 text-indigo-600">
+            <i class="fas fa-trophy text-3xl"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Quiz Complete!</h2>
+        <p class="text-gray-600 mb-6">Here is how you performed on the Data Analysis types.</p>
+        
+        <div class="text-5xl font-bold text-indigo-600 mb-2" id="final-score">0/20</div>
+        <div class="text-gray-500 mb-8" id="final-percentage">0%</div>
+
+        <div class="space-y-3">
+            <button onclick="restartQuiz()" class="w-full px-6 py-3 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition-colors">
+                Try Again
+            </button>
+            <button onclick="shareResult()" class="w-full px-6 py-3 bg-white border-2 border-indigo-100 text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors">
+                <i class="fas fa-share-alt mr-2"></i> Share Result
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data derived from the user provided markdown
+        const questions = [
+            {
+                q: "A retail manager receives a monthly report showing the total sales revenue, average transaction value, and foot traffic for the past 30 days. Which type of analysis is this?",
+                options: ["Predictive Analysis", "Diagnostic Analysis", "Descriptive Analysis", "Prescriptive Analysis"],
+                correct: 2, // Index of correct answer
+                explanation: "The manager is looking at historical data to understand 'what happened' in the past 30 days. It summarizes past performance without explaining why or predicting the future."
+            },
+            {
+                q: "After noticing a sudden drop in sales in the 'Electronics' category, a data analyst drills down into the data and discovers that a shipment of popular laptops was delayed, causing stockouts. What type of analysis did the analyst perform?",
+                options: ["Descriptive Analysis", "Diagnostic Analysis", "Prescriptive Analysis", "Predictive Analysis"],
+                correct: 1,
+                explanation: "The analyst moved beyond just seeing the drop (descriptive) to investigating the root cause ('Why did sales drop?'). Finding the correlation between the drop and the delayed shipment is diagnostic."
+            },
+            {
+                q: "A credit card company uses a machine learning model to estimate the probability that a specific transaction is fraudulent based on historical patterns of fraud. What type of analysis is this?",
+                options: ["Diagnostic Analysis", "Descriptive Analysis", "Predictive Analysis", "Prescriptive Analysis"],
+                correct: 2,
+                explanation: "The model is forecasting a future or unknown event (is this transaction likely fraud?) based on patterns. It answers 'What is likely to be happening?'"
+            },
+            {
+                q: "A logistics company uses an algorithm that not only forecasts traffic delays but automatically reroutes drivers in real-time to the optimal path to ensure on-time delivery. What type of analysis is being applied?",
+                options: ["Descriptive Analysis", "Prescriptive Analysis", "Diagnostic Analysis", "Predictive Analysis"],
+                correct: 1,
+                explanation: "The system isn't just predicting traffic (predictive); it is recommending a specific action (rerouting) to solve the problem. It answers 'What should we do?'"
+            },
+            {
+                q: "A hospital administrator looks at a dashboard showing the current occupancy rates of the ICU and the average patient wait time over the last week.",
+                options: ["Prescriptive Analysis", "Predictive Analysis", "Descriptive Analysis", "Diagnostic Analysis"],
+                correct: 2,
+                explanation: "Dashboards that display current status or historical averages are classic examples of descriptive analysis. They state facts about the current or past state."
+            },
+            {
+                q: "Netflix recommends movies to you based on your watching history. The algorithm calculates the likelihood of you enjoying a specific title. This recommendation engine primarily relies on:",
+                options: ["Diagnostic Analysis", "Descriptive Analysis", "Predictive Analysis", "Qualitative Analysis"],
+                correct: 2,
+                explanation: "Recommendation engines use historical data to predict future preferences ('You are likely to enjoy this movie')."
+            },
+            {
+                q: "A car manufacturer detects that a specific engine part is failing at a higher rate than usual. Engineers analyze the manufacturing logs and find that the failures correlate with a specific temperature setting on the assembly line used during Tuesday shifts. This is an example of:",
+                options: ["Diagnostic Analysis", "Predictive Analysis", "Prescriptive Analysis", "Descriptive Analysis"],
+                correct: 0,
+                explanation: "The engineers are investigating the root cause of the anomaly. They are answering 'Why are the parts failing?'"
+            },
+            {
+                q: "An airline uses a dynamic pricing model. The system analyzes demand, weather, and competitor prices to automatically adjust ticket prices 50 times a day to maximize revenue. This is:",
+                options: ["Descriptive Analysis", "Diagnostic Analysis", "Predictive Analysis", "Prescriptive Analysis"],
+                correct: 3,
+                explanation: "While it uses prediction (demand forecasting), the core function is making a decision (setting the price) to achieve a specific outcome (maximizing revenue). It prescribes the action."
+            },
+            {
+                q: "A marketing team is planning next year's budget. They look at a graph showing sales trends over the last 5 years to see the general direction of growth.",
+                options: ["Prescriptive Analysis", "Descriptive Analysis", "Diagnostic Analysis", "Predictive Analysis"],
+                correct: 1,
+                explanation: "Simply viewing a graph of past trends is descriptive. If they used that line to mathematically project next year's sales, it would become predictive."
+            },
+            {
+                q: "A farmer uses sensors to monitor soil moisture. The system analyzes the data and automatically triggers the irrigation system only when the moisture drops below a critical level, and only for the exact duration needed. This is:",
+                options: ["Prescriptive Analysis", "Predictive Analysis", "Diagnostic Analysis", "Descriptive Analysis"],
+                correct: 0,
+                explanation: "The system analyzes data and executes an optimized action (watering) to solve a problem without human intervention."
+            },
+            {
+                q: "Which of the following questions is best answered by Diagnostic Analysis?",
+                options: ["How many units did we sell last quarter?", "Which customers are most likely to churn next month?", "Why did our website traffic spike on Sunday?", "What is the best discount to offer to maximize profit?"],
+                correct: 2,
+                explanation: "Diagnostic analysis seeks to understand causes and correlations."
+            },
+            {
+                q: "Complexity generally increases as you move from Descriptive to Prescriptive analysis. Which analysis type usually requires the least amount of advanced machine learning and focuses mostly on data aggregation and mining?",
+                options: ["Prescriptive", "Predictive", "Diagnostic", "Descriptive"],
+                correct: 3,
+                explanation: "Descriptive analysis deals with summarizing existing data (Mean, Mode, Median, Sums). While valuable, it generally requires less computational complexity than training predictive models or optimization algorithms."
+            },
+            {
+                q: "A bank wants to reduce loan defaults. They use a model that segments customers into 'High Risk', 'Medium Risk', and 'Low Risk' based on their credit history. This segmentation is an output of:",
+                options: ["Descriptive Analysis", "Predictive Analysis", "Diagnostic Analysis", "Prescriptive Analysis"],
+                correct: 1,
+                explanation: "Risk scoring is a prediction of future behavior (the likelihood of defaulting)."
+            },
+            {
+                q: "In a 'Self-Driving Car', the car identifies a pedestrian (Descriptive), predicts the pedestrian might step into the road (Predictive), and then decides to apply the brakes to avoid a collision. The act of deciding to brake is:",
+                options: ["Descriptive Analysis", "Diagnostic Analysis", "Prescriptive Analysis", "Statistical Analysis"],
+                correct: 2,
+                explanation: "The decision-making process ('What action should I take?') is the prescriptive phase."
+            },
+            {
+                q: "Your smart watch tells you 'You slept 6 hours last night.' This is:",
+                options: ["Descriptive Analysis", "Diagnostic Analysis", "Predictive Analysis", "Prescriptive Analysis"],
+                correct: 0,
+                explanation: "It is simply reporting a historical fact based on sensor data."
+            },
+            {
+                q: "Your smart watch tells you 'Your sleep quality was low because your room temperature was too high.' This is:",
+                options: ["Descriptive Analysis", "Diagnostic Analysis", "Predictive Analysis", "Prescriptive Analysis"],
+                correct: 1,
+                explanation: "It is identifying the *cause* of the low sleep quality."
+            },
+            {
+                q: "Your smart watch tells you 'Based on your current fatigue, you should go to bed at 9:30 PM tonight to fully recover.' This is:",
+                options: ["Descriptive Analysis", "Diagnostic Analysis", "Predictive Analysis", "Prescriptive Analysis"],
+                correct: 3,
+                explanation: "It is recommending a specific course of action to achieve a desired outcome (recovery)."
+            },
+            {
+                q: "Which tool is most commonly associated with Descriptive Analysis?",
+                options: ["Python script for Neural Networks", "A standard Business Intelligence (BI) Dashboard", "Monte Carlo Simulation", "A/B Testing framework"],
+                correct: 1,
+                explanation: "Dashboards are the primary tool for visualizing what has happened (descriptive data)."
+            },
+            {
+                q: "Simulation and Optimization algorithms are key techniques used in:",
+                options: ["Descriptive Analysis", "Diagnostic Analysis", "Predictive Analysis", "Prescriptive Analysis"],
+                correct: 3,
+                explanation: "Simulations allow you to test different actions to see which one yields the best result (optimization), which is central to prescriptive analysis."
+            },
+            {
+                q: "Regression analysis (finding the relationship between variables to forecast values) is most fundamental to:",
+                options: ["Descriptive Analysis", "Predictive Analysis", "Prescriptive Analysis", "Diagnostic Analysis"],
+                correct: 1,
+                explanation: "Regression is used to predict a dependent variable based on independent variables (e.g., predicting sales based on ad spend)."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultScreen = document.getElementById('result-screen');
+        
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const currentQNum = document.getElementById('current-q-num');
+        const totalQNum = document.getElementById('total-q-num');
+        const scoreDisplay = document.getElementById('score-display');
+        const progressBar = document.getElementById('progress-bar');
+        
+        const feedbackSection = document.getElementById('feedback-section');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const nextBtn = document.getElementById('next-btn');
+
+        const finalScore = document.getElementById('final-score');
+        const finalPercentage = document.getElementById('final-percentage');
+
+        function startQuiz() {
+            startScreen.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            quizContainer.classList.add('flex');
+            totalQNum.textContent = questions.length;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = questions[currentQuestion];
+            
+            // Update Header
+            currentQNum.textContent = currentQuestion + 1;
+            const progress = ((currentQuestion) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // Reset UI
+            feedbackSection.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+            
+            // Set Content
+            questionText.textContent = q.q;
+
+            // Create Options
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 bg-white font-medium text-gray-700 flex items-center justify-between group`;
+                btn.innerHTML = `<span>${opt}</span><span class="opacity-0 group-hover:opacity-100 text-indigo-400"><i class="fas fa-chevron-right"></i></span>`;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = questions[currentQuestion];
+            const buttons = optionsContainer.children;
+            
+            // Disable all buttons
+            for (let btn of buttons) {
+                btn.disabled = true;
+                btn.classList.add('cursor-default');
+            }
+
+            // Logic for styling
+            if (selectedIndex === q.correct) {
+                score++;
+                scoreDisplay.textContent = score;
+                selectedBtn.className = "w-full text-left p-4 rounded-xl border-2 border-green-500 bg-green-50 font-medium text-green-800 flex items-center justify-between";
+                selectedBtn.innerHTML = `<span>${q.options[selectedIndex]}</span><i class="fas fa-check-circle text-green-600 text-xl"></i>`;
+                
+                showFeedback(true, q.explanation);
+            } else {
+                selectedBtn.className = "w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-50 font-medium text-red-800 flex items-center justify-between";
+                selectedBtn.innerHTML = `<span>${q.options[selectedIndex]}</span><i class="fas fa-times-circle text-red-600 text-xl"></i>`;
+                
+                // Highlight correct answer
+                const correctBtn = buttons[q.correct];
+                correctBtn.className = "w-full text-left p-4 rounded-xl border-2 border-green-500 bg-white font-medium text-green-700 flex items-center justify-between opacity-75";
+                correctBtn.innerHTML = `<span>${q.options[q.correct]}</span><i class="fas fa-check text-green-500"></i>`;
+                
+                showFeedback(false, q.explanation);
+            }
+
+            // Update Progress Bar to current + 1
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        function showFeedback(isCorrect, explanation) {
+            feedbackSection.classList.remove('hidden');
+            feedbackSection.className = `mt-6 p-4 rounded-xl border fade-in ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`;
+            
+            feedbackIcon.innerHTML = isCorrect 
+                ? '<i class="fas fa-check-circle text-2xl text-green-600"></i>' 
+                : '<i class="fas fa-info-circle text-2xl text-red-600"></i>';
+            
+            feedbackTitle.textContent = isCorrect ? "Correct!" : "Not quite.";
+            feedbackTitle.className = `font-bold text-lg ${isCorrect ? 'text-green-800' : 'text-red-800'}`;
+            
+            feedbackExplanation.textContent = explanation;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            
+            finalScore.textContent = `${score}/${questions.length}`;
+            const percentage = Math.round((score / questions.length) * 100);
+            finalPercentage.textContent = `${percentage}% Accuracy`;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            scoreDisplay.textContent = 0;
+            resultScreen.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function shareResult() {
+            const percentage = Math.round((score / questions.length) * 100);
+            const text = `I scored ${score}/${questions.length} (${percentage}%) on the Data Analysis Scenarios Quiz! Can you beat my score?`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Data Analysis Quiz',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for desktop
+                const tempInput = document.createElement("input");
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                alert("Result copied to clipboard!");
+            }
+        }
+    </script>
+</body>
+</html>
